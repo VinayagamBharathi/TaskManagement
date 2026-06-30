@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Task Manager</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="style.css?v=2">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+
+        <h1 class="display-5 text-primary">
+            🚀 Task Management System
+        </h1>
+
+        <p class="text-muted">
+            Manage your daily tasks efficiently
+        </p>
+
+    </div>
+
+    <button onclick="darkMode()" class="btn btn-dark mb-3">
+        🌙 Dark Mode
+    </button>
+
+    <!-- Add Task -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+
+            <input
+                type="text"
+                id="taskName"
+                class="form-control"
+                placeholder="Enter Task">
+
+        </div>
+
+        <div class="col-md-3">
+
+            <input
+                type="date"
+                id="dueDate"
+                class="form-control">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <select
+                id="priority"
+                class="form-select">
+
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <button
+                onclick="addTask()"
+                class="btn btn-success w-100">
+
+                ➕ Add Task
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard -->
+
+    <h2>📊 Dashboard</h2>
+
+    <button class="btn btn-primary" onclick="exportPDF()">
+        Export PDF
+    </button>
+
+    <button class="btn btn-success" onclick="exportCSV()">
+        Export Excel
+    </button>
+
+    <br><br>
+
+    <div class="row text-center">
+
+        <div class="col-md-4">
+
+            <div class="card bg-primary text-white">
+
+                <div class="card-body">
+
+                    <h5>Total</h5>
+
+                    <h2 id="totalTasks">0</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card bg-success text-white">
+
+                <div class="card-body">
+
+                    <h5>Completed</h5>
+
+                    <h2 id="completedTasks">0</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card bg-warning">
+
+                <div class="card-body">
+
+                    <h5>Pending</h5>
+
+                    <h2 id="pendingTasks">0</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- Progress -->
+
+    <h3>Task Progress</h3>
+
+    <div class="progress mb-4">
+
+        <div
+            class="progress-bar"
+            id="progressBar">
+
+            0%
+
+        </div>
+
+    </div>
+
+    <!-- Chart -->
+
+    <h3>Task Status Chart</h3>
+
+    <div class="chart-container">
+
+        <canvas id="taskChart"></canvas>
+
+    </div>
+
+    <br>
+
+    <!-- Filter -->
+
+    <h3>Filter Tasks</h3>
+
+    <button onclick="filterTasks('all')" class="filterBtn">All</button>
+
+    <button onclick="filterTasks('completed')" class="filterBtn">
+        Completed
+    </button>
+
+    <button onclick="filterTasks('pending')" class="filterBtn">
+        Pending
+    </button>
+
+    <br><br>
+
+    <!-- Sort -->
+
+    <h3>Sort Tasks</h3>
+
+    <select
+        id="sortOption"
+        class="form-select"
+        onchange="getTasks()">
+
+        <option value="default">Default</option>
+        <option value="name">Name (A-Z)</option>
+        <option value="priority">Priority</option>
+        <option value="date">Due Date</option>
+
+    </select>
+
+    <br>
+
+    <!-- Search -->
+
+    <h3>Search Task</h3>
+
+    <input
+        type="text"
+        id="searchTask"
+        class="form-control"
+        placeholder="🔍 Search Task"
+        onkeyup="searchTask()">
+
+    <br>
+
+    <!-- Tasks -->
+
+    <h2>Tasks</h2>
+
+    <div id="taskList"></div>
+
+</div>
+
+<!-- Your JavaScript -->
+<script src="script.js?v=2"></script>
+
+</body>
+
+</html>
